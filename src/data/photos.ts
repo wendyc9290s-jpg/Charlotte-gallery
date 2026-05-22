@@ -1,131 +1,198 @@
+// Charlotte Gallery — photo manifest
+//
+// To use your own photos:
+//   1. Drop image files into /public/photos/  (e.g. 01.jpg, 02.jpg …)
+//   2. Replace each src below with "/photos/01.jpg" etc.
+//   3. Delete the picsum.photos placeholder URLs.
+
+export type Orientation = 'portrait' | 'landscape' | 'square';
+export type Weight = 'anchor' | 'default' | 'isolated';
+
 export interface Photo {
   id: string;
   src: string;
   title: string;
   location: string;
   date: string;
-  orientation: 'portrait' | 'landscape' | 'square';
+  orientation: Orientation;
+  weight: Weight;
 }
 
 export const photos: Photo[] = [
   {
-    id: '1',
-    src: 'https://picsum.photos/seed/forest1/800/1100',
-    title: 'Morning Light',
-    location: 'Beijing, China',
-    date: '2025 · Spring',
+    id: 'p01',
+    src: 'https://picsum.photos/seed/sg-morning/800/1067',
+    title: 'Untitled',
+    location: 'Singapore',
+    date: '2026',
     orientation: 'portrait',
+    weight: 'default',
   },
   {
-    id: '2',
-    src: 'https://picsum.photos/seed/coast2/1200/800',
-    title: 'Still Water',
-    location: 'Qingdao',
-    date: '2025 · Summer',
+    id: 'p02',
+    src: 'https://picsum.photos/seed/sg-afternoon/1200/750',
+    title: 'Late afternoon, MRT',
+    location: 'Singapore',
+    date: 'January 2026',
     orientation: 'landscape',
+    weight: 'anchor',
   },
   {
-    id: '3',
-    src: 'https://picsum.photos/seed/city3/900/900',
-    title: 'Geometry',
-    location: 'Shanghai',
-    date: '2024 · Autumn',
+    id: 'p03',
+    src: 'https://picsum.photos/seed/kyoto-temple/800/1067',
+    title: 'Untitled',
+    location: 'Kyoto',
+    date: 'November 2025',
+    orientation: 'portrait',
+    weight: 'default',
+  },
+  {
+    id: 'p04',
+    src: 'https://picsum.photos/seed/lisbon-curtain/800/800',
+    title: 'Curtain',
+    location: 'Lisbon',
+    date: 'August 2025',
     orientation: 'square',
+    weight: 'default',
   },
   {
-    id: '4',
-    src: 'https://picsum.photos/seed/mountain4/800/1200',
-    title: 'High Ground',
-    location: 'Yunnan, China',
-    date: '2024 · Winter',
-    orientation: 'portrait',
-  },
-  {
-    id: '5',
-    src: 'https://picsum.photos/seed/street5/1100/750',
-    title: 'Afternoon',
-    location: 'Paris, France',
-    date: '2024 · Summer',
+    id: 'p05',
+    src: 'https://picsum.photos/seed/kyoto-garden/1200/750',
+    title: 'Untitled',
+    location: 'Kyoto',
+    date: 'November 2025',
     orientation: 'landscape',
+    weight: 'default',
   },
   {
-    id: '6',
-    src: 'https://picsum.photos/seed/detail6/800/1050',
-    title: 'Texture',
-    location: 'Kyoto, Japan',
-    date: '2023 · Spring',
+    id: 'p06',
+    src: 'https://picsum.photos/seed/hanoi-hands/800/1067',
+    title: 'Her hands',
+    location: 'Hanoi',
+    date: 'May 2025',
     orientation: 'portrait',
+    weight: 'anchor',
   },
   {
-    id: '7',
-    src: 'https://picsum.photos/seed/wide7/1200/780',
-    title: 'Open Road',
-    location: 'Inner Mongolia',
-    date: '2023 · Autumn',
-    orientation: 'landscape',
-  },
-  {
-    id: '8',
-    src: 'https://picsum.photos/seed/square8/900/900',
-    title: 'Corner',
-    location: 'Barcelona, Spain',
-    date: '2023 · Summer',
+    id: 'p07',
+    src: 'https://picsum.photos/seed/taipei-room/800/800',
+    title: 'Untitled',
+    location: 'Taipei',
+    date: '2024',
     orientation: 'square',
+    weight: 'isolated',
   },
   {
-    id: '9',
-    src: 'https://picsum.photos/seed/portrait9/800/1150',
-    title: 'Quiet',
-    location: 'Chengdu, China',
-    date: '2025 · Winter',
+    id: 'p08',
+    src: 'https://picsum.photos/seed/seoul-window/800/1067',
+    title: 'Window, 6:14am',
+    location: 'Seoul',
+    date: 'March 2025',
     orientation: 'portrait',
+    weight: 'default',
   },
   {
-    id: '10',
-    src: 'https://picsum.photos/seed/horizon10/1100/720',
-    title: 'Horizon',
-    location: 'Lima, Peru',
-    date: '2025 · Spring',
+    id: 'p09',
+    src: 'https://picsum.photos/seed/naoshima-art/1200/750',
+    title: 'Untitled',
+    location: 'Naoshima',
+    date: 'October 2025',
     orientation: 'landscape',
+    weight: 'anchor',
   },
   {
-    id: '11',
-    src: 'https://picsum.photos/seed/arch11/800/1080',
-    title: 'Structure',
-    location: 'Rome, Italy',
-    date: '2022 · Spring',
+    id: 'p10',
+    src: 'https://picsum.photos/seed/paris-room/800/1067',
+    title: 'A small room',
+    location: 'Paris',
+    date: 'February 2025',
     orientation: 'portrait',
+    weight: 'default',
   },
   {
-    id: '12',
-    src: 'https://picsum.photos/seed/field12/1150/780',
-    title: 'Distance',
-    location: 'Hokkaido, Japan',
-    date: '2022 · Summer',
-    orientation: 'landscape',
-  },
-  {
-    id: '13',
-    src: 'https://picsum.photos/seed/reflect13/900/900',
-    title: 'Mirror',
-    location: 'West Lake, Hangzhou',
-    date: '2024 · Spring',
+    id: 'p11',
+    src: 'https://picsum.photos/seed/sg-corner/800/800',
+    title: 'Untitled',
+    location: 'Singapore',
+    date: '2026',
     orientation: 'square',
+    weight: 'isolated',
   },
   {
-    id: '14',
-    src: 'https://picsum.photos/seed/narrow14/800/1200',
-    title: 'Lane',
-    location: 'Old Town, Chengdu',
-    date: '2023 · Winter',
-    orientation: 'portrait',
-  },
-  {
-    id: '15',
-    src: 'https://picsum.photos/seed/golden15/1200/800',
-    title: 'Last Light',
-    location: 'Santorini, Greece',
-    date: '2022 · Autumn',
+    id: 'p12',
+    src: 'https://picsum.photos/seed/sg-rain/1200/750',
+    title: 'Rain, Marina South',
+    location: 'Singapore',
+    date: 'April 2026',
     orientation: 'landscape',
+    weight: 'default',
   },
+  {
+    id: 'p13',
+    src: 'https://picsum.photos/seed/reykjavik-light/800/1067',
+    title: 'Untitled',
+    location: 'Reykjavík',
+    date: 'July 2024',
+    orientation: 'portrait',
+    weight: 'anchor',
+  },
+  {
+    id: 'p14',
+    src: 'https://picsum.photos/seed/lisbon-lemon/800/800',
+    title: 'Lemon, kitchen table',
+    location: 'Lisbon',
+    date: 'August 2025',
+    orientation: 'square',
+    weight: 'default',
+  },
+  {
+    id: 'p15',
+    src: 'https://picsum.photos/seed/kyoto-quiet/800/1067',
+    title: 'Untitled',
+    location: 'Kyoto',
+    date: 'November 2025',
+    orientation: 'portrait',
+    weight: 'isolated',
+  },
+  {
+    id: 'p16',
+    src: 'https://picsum.photos/seed/taipei-view/1200/750',
+    title: 'Untitled',
+    location: 'Taipei',
+    date: '2024',
+    orientation: 'landscape',
+    weight: 'default',
+  },
+  {
+    id: 'p17',
+    src: 'https://picsum.photos/seed/sg-sister/800/1067',
+    title: 'Sister, sleeping',
+    location: 'Singapore',
+    date: 'December 2025',
+    orientation: 'portrait',
+    weight: 'anchor',
+  },
+  {
+    id: 'p18',
+    src: 'https://picsum.photos/seed/hanoi-still/800/800',
+    title: 'Untitled',
+    location: 'Hanoi',
+    date: 'May 2025',
+    orientation: 'square',
+    weight: 'default',
+  },
+];
+
+export const byId: Record<string, Photo> = Object.fromEntries(photos.map(p => [p.id, p]));
+
+// Page order: how photos appear in the editorial layout + any remaining
+export const PAGE_ORDER = [
+  'p01', 'p03', 'p04',        // Chapter I
+  'p02', 'p06',               // Chapter II
+  'p08', 'p07',               // Chapter III
+  'p15',                      // Interlude divider
+  'p10', 'p09', 'p11',        // Chapter IV
+  'p17',                      // Chapter V
+  'p14', 'p13',               // Chapter VI
+  'p05', 'p12', 'p16', 'p18', // remaining in index
 ];

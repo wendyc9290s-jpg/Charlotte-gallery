@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Charlotte Gallery — How do I see the world?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #3a0d14;
+    --wine-deep: #2a080d;
+    --wine-soft: #4a161e;
+    --ivory: #ece2cc;
+    --ivory-mute: #c9bfa9;
+    --ivory-dim: rgba(236, 226, 204, 0.55);
+    --ivory-ghost: rgba(236, 226, 204, 0.18);
+    --hairline: rgba(236, 226, 204, 0.22);
+    --serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--wine);
+    color: var(--ivory);
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 18px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.93  0 0 0 0 0.89  0 0 0 0 0.80  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ──────────────────────────────────────── */
+  /*  TOP CHROME                              */
+  /* ──────────────────────────────────────── */
+  .chrome {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 28px 56px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: lowercase;
+    color: var(--ivory-mute);
+  }
+  .chrome .left { display: flex; gap: 28px; }
+  .chrome .dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--ivory);
+    margin-right: 10px;
+    transform: translateY(-2px);
+    opacity: 0.85;
+  }
+
+  /* ──────────────────────────────────────── */
+  /*  HERO                                    */
+  /* ──────────────────────────────────────── */
+  .hero {
+    position: relative;
+    z-index: 2;
+    padding: 140px 56px 180px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .hero .index {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+    margin-bottom: 64px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .hero .index .rule {
+    flex: 0 0 60px;
+    height: 1px;
+    background: var(--ivory-ghost);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(72px, 11vw, 168px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: var(--ivory);
+  }
+  .hero h1 .amp {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ivory-mute);
+  }
+  .hero .question {
+    margin-top: 40px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(22px, 2.4vw, 32px);
+    color: var(--ivory-mute);
+    letter-spacing: 0.005em;
+  }
+  .hero .colophon {
+    margin-top: 110px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 32px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+    border-top: 1px solid var(--hairline);
+    padding-top: 22px;
+  }
+  .hero .colophon b {
+    display: block;
+    color: var(--ivory);
+    font-weight: 400;
+    margin-bottom: 8px;
+    letter-spacing: 0.18em;
+  }
+
+  /* ──────────────────────────────────────── */
+  /*  CHAPTER MARKER                          */
+  /* ──────────────────────────────────────── */
+  .chapter {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 56px 56px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 56px;
+    align-items: baseline;
+  }
+  .chapter .num {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+  }
+  .chapter .num em {
+    font-style: normal;
+    color: var(--ivory);
+  }
+  .chapter h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--ivory);
+    max-width: 720px;
+  }
+  .chapter h2 em {
+    font-style: italic;
+    color: var(--ivory-mute);
+  }
+
+  /* ──────────────────────────────────────── */
+  /*  GALLERY — hand-composed clusters        */
+  /* ──────────────────────────────────────── */
+  .plate {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 56px 120px;
+  }
+
+  /* generic photo card */
+  .photo {
+    position: relative;
+    display: block;
+    cursor: zoom-in;
+    border: 1px solid var(--ivory-ghost);
+    background: var(--wine-deep);
+    overflow: hidden;
+    transition: border-color 240ms ease;
+  }
+  .photo:hover { border-color: rgba(236, 226, 204, 0.45); }
+  .photo .frame { position: relative; width: 100%; height: 100%; }
+  .photo svg { display: block; width: 100%; height: 100%; }
+  .photo .meta {
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+    line-height: 1.6;
+  }
+  .photo .meta .title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ivory-mute);
+    margin-top: 2px;
+  }
+
+  .cluster {
+    display: grid;
+    gap: 56px 40px;
+  }
+
+  /* ── cluster I — two small portraits + isolated square ── */
+  .cluster-1 {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .cluster-1 .p-a { grid-column: 2 / span 3; }
+  .cluster-1 .p-a .frame { aspect-ratio: 3 / 4; }
+  .cluster-1 .p-b { grid-column: 6 / span 4; margin-top: 120px; }
+  .cluster-1 .p-b .frame { aspect-ratio: 3 / 4; }
+  .cluster-1 .p-c { grid-column: 11 / span 2; margin-top: 220px; }
+  .cluster-1 .p-c .frame { aspect-ratio: 1 / 1; }
+
+  /* ── pull quote between clusters ── */
+  .pull {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 56px 80px;
+    display: grid;
+    grid-template-columns: 1fr 7fr 4fr;
+    gap: 56px;
+    align-items: baseline;
+  }
+  .pull .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline);
+  }
+  .pull blockquote {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.2;
+    color: var(--ivory);
+    letter-spacing: -0.005em;
+  }
+  .pull blockquote .pause {
+    color: var(--ivory-mute);
+    font-style: normal;
+  }
+  .pull .attrib {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  /* ── cluster II — single anchor landscape, full bleed-ish ── */
+  .cluster-2 {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .cluster-2 .anchor { grid-column: 2 / span 10; }
+  .cluster-2 .anchor .frame { aspect-ratio: 16 / 10; }
+  .cluster-2 .companion { grid-column: 9 / span 3; margin-top: -120px; position: relative; z-index: 3; }
+  .cluster-2 .companion .frame { aspect-ratio: 3 / 4; }
+  .cluster-2 .companion .meta { color: var(--ivory-mute); }
+
+  /* ── cluster III — asymmetric pair ── */
+  .cluster-3 {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .cluster-3 .p-a { grid-column: 1 / span 5; }
+  .cluster-3 .p-a .frame { aspect-ratio: 4 / 5; }
+  .cluster-3 .p-b { grid-column: 7 / span 4; margin-top: 180px; }
+  .cluster-3 .p-b .frame { aspect-ratio: 1 / 1; }
+
+  /* ── chapter divider — deeper wine band with a single isolated square ── */
+  .divider {
+    position: relative;
+    z-index: 2;
+    background: var(--wine-deep);
+    padding: 140px 56px;
+    margin: 80px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .divider .inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .divider .copy {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.35;
+    color: var(--ivory);
+    max-width: 460px;
+  }
+  .divider .copy .label {
+    display: block;
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+    margin-bottom: 22px;
+  }
+  .divider .photo { max-width: 360px; margin-left: auto; }
+  .divider .photo .frame { aspect-ratio: 4 / 5; }
+
+  /* ── cluster IV — three at varied heights ── */
+  .cluster-4 {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .cluster-4 .p-a { grid-column: 2 / span 3; }
+  .cluster-4 .p-a .frame { aspect-ratio: 3 / 4; }
+  .cluster-4 .p-b { grid-column: 6 / span 4; margin-top: 80px; }
+  .cluster-4 .p-b .frame { aspect-ratio: 4 / 3; }
+  .cluster-4 .p-c { grid-column: 11 / span 2; margin-top: 40px; }
+  .cluster-4 .p-c .frame { aspect-ratio: 3 / 4; }
+
+  /* ── cluster V — single isolated portrait centered with breath ── */
+  .cluster-5 {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .cluster-5 .p-a { grid-column: 5 / span 4; }
+  .cluster-5 .p-a .frame { aspect-ratio: 4 / 5; }
+
+  /* ── cluster VI — two side by side ── */
+  .cluster-6 {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .cluster-6 .p-a { grid-column: 2 / span 4; }
+  .cluster-6 .p-a .frame { aspect-ratio: 1 / 1; }
+  .cluster-6 .p-b { grid-column: 7 / span 5; margin-top: 60px; }
+  .cluster-6 .p-b .frame { aspect-ratio: 4 / 5; }
+
+  /* ──────────────────────────────────────── */
+  /*  INDEX (footer)                          */
+  /* ──────────────────────────────────────── */
+  .index-list {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 56px 60px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 56px;
+    border-top: 1px solid var(--hairline);
+  }
+  .index-list h3 {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    text-transform: lowercase;
+    color: var(--ivory);
+    font-weight: 400;
+    margin: 0;
+  }
+  .index-list ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 56px;
+  }
+  .index-list li {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 14px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ivory-mute);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hairline);
+    break-inside: avoid;
+  }
+  .index-list li .n {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--ivory-dim);
+    padding-top: 4px;
+  }
+  .index-list li .loc {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+    padding-top: 4px;
+  }
+
+  footer.foot {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 56px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+  }
+  footer.foot em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ivory-mute);
+  }
+
+  /* ──────────────────────────────────────── */
+  /*  FADE-IN                                 */
+  /* ──────────────────────────────────────── */
+  .fade {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 1100ms ease, transform 1100ms ease;
+    transition-delay: var(--delay, 0ms);
+  }
+  .fade.in { opacity: 1; transform: translateY(0); }
+
+  /* ──────────────────────────────────────── */
+  /*  LIGHTBOX                                */
+  /* ──────────────────────────────────────── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 4, 7, 0.96);
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    opacity: 0;
+    transition: opacity 360ms ease;
+  }
+  .lightbox.open { display: flex; opacity: 1; }
+  .lightbox .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 28px 40px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: lowercase;
+    color: var(--ivory-mute);
+  }
+  .lightbox .top .close {
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--hairline);
+    color: var(--ivory);
+    padding: 8px 14px;
+    font: inherit;
+    letter-spacing: 0.22em;
+    text-transform: lowercase;
+    transition: border-color 200ms ease;
+  }
+  .lightbox .top .close:hover { border-color: var(--ivory); }
+  .lightbox .stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 80px 20px;
+    position: relative;
+  }
+  .lightbox .stage .canvas {
+    max-width: min(72vw, 1100px);
+    max-height: 72vh;
+    width: 100%;
+    border: 1px solid var(--hairline);
+    background: var(--wine-deep);
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox .stage .canvas svg { width: 100%; height: 100%; display: block; }
+  .lightbox .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: var(--ivory);
+    font-family: var(--serif);
+    font-size: 28px;
+    padding: 16px;
+    opacity: 0.55;
+    transition: opacity 200ms ease;
+  }
+  .lightbox .nav:hover { opacity: 1; }
+  .lightbox .nav.prev { left: 24px; }
+  .lightbox .nav.next { right: 24px; }
+  .lightbox .caption {
+    padding: 24px 80px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: lowercase;
+    color: var(--ivory-dim);
+  }
+  .lightbox .caption .title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ivory);
+  }
+
+  /* ──────────────────────────────────────── */
+  /*  RESPONSIVE                              */
+  /* ──────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .chrome { padding: 20px 24px; flex-wrap: wrap; gap: 12px; }
+    .hero { padding: 80px 24px 100px; }
+    .hero .colophon { grid-template-columns: 1fr 1fr; }
+    .chapter { padding: 60px 24px 32px; grid-template-columns: 1fr; gap: 18px; }
+    .plate { padding: 0 24px 80px; }
+    .cluster { gap: 36px 20px; }
+    .cluster-1, .cluster-2, .cluster-3, .cluster-4, .cluster-5, .cluster-6 {
+      grid-template-columns: 1fr;
+    }
+    .cluster-1 .p-a, .cluster-1 .p-b, .cluster-1 .p-c,
+    .cluster-2 .anchor, .cluster-2 .companion,
+    .cluster-3 .p-a, .cluster-3 .p-b,
+    .cluster-4 .p-a, .cluster-4 .p-b, .cluster-4 .p-c,
+    .cluster-5 .p-a,
+    .cluster-6 .p-a, .cluster-6 .p-b {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+    .cluster-2 .companion { max-width: 60%; }
+    .pull { grid-template-columns: 1fr; padding: 40px 24px; gap: 20px; }
+    .divider { padding: 60px 24px; margin: 40px 0; }
+    .divider .inner { grid-template-columns: 1fr; gap: 40px; }
+    .divider .photo { margin: 0; max-width: 80%; }
+    .index-list { grid-template-columns: 1fr; padding: 60px 24px 40px; gap: 24px; }
+    .index-list ol { columns: 1; }
+    footer.foot { padding: 30px 24px 50px; flex-direction: column; gap: 14px; align-items: flex-start; }
+    .lightbox .stage { padding: 0 20px 10px; }
+    .lightbox .caption { padding: 16px 20px 32px; flex-direction: column; gap: 8px; }
+    .lightbox .nav.prev { left: 4px; }
+    .lightbox .nav.next { right: 4px; }
+  }
+</style>
+</head>
+<body style="font-family: &quot;Cormorant Garamond&quot;">
+
+  <!-- TOP CHROME -->
+  <header class="chrome">
+    <div class="left">
+      <span><span class="dot"></span>charlotte&nbsp;gallery</span>
+      <span>vol.&nbsp;iii&nbsp;·&nbsp;mmxxvi</span>
+    </div>
+    <div class="right">
+      <span>an editorial archive&nbsp;·&nbsp;updated weekly</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" data-screen-label="01 Hero">
+    <div class="index fade">
+      <span class="rule"></span>
+      <span>frontispiece&nbsp;·&nbsp;no.&nbsp;001</span>
+    </div>
+
+    <h1 class="fade" style="--delay: 60ms">
+      Charlotte<br/>
+      Gallery<span class="amp">.</span>
+    </h1>
+
+    <div class="question fade" style="--delay: 240ms">
+      How do I see the world?
+    </div>
+
+    <div class="colophon fade" style="--delay: 420ms">
+      <div><b>editor</b>Charlotte</div>
+      <div><b>medium</b>35mm · digital · note</div>
+      <div><b>frequency</b>as it arrives</div>
+      <div><b>this volume</b>18 plates · 6 cities</div>
+    </div>
+  </section>
+
+  <!-- CHAPTER I -->
+  <section class="chapter">
+    <div class="num fade"><em>I.</em>&nbsp;&nbsp;quiet rooms, slow afternoons</div>
+    <h2 class="fade" style="--delay: 80ms">
+      Photographs taken in places I keep returning to <em>—</em> sometimes only for the light at a particular hour.
+    </h2>
+  </section>
+
+  <section class="plate">
+    <div class="cluster cluster-1">
+      <a class="photo p-a fade" data-photo="p01">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>singapore, 2026</div>
+          <div class="title">Untitled</div>
+        </div>
+      </a>
+      <a class="photo p-b fade" style="--delay: 120ms" data-photo="p03">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>kyoto, november 2025</div>
+          <div class="title">Untitled</div>
+        </div>
+      </a>
+      <a class="photo p-c fade" style="--delay: 220ms" data-photo="p04">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>lisbon, august 2025</div>
+          <div class="title">Curtain</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <section class="pull">
+    <div class="tag fade">marginalia</div>
+    <blockquote class="fade" style="--delay: 80ms">
+      A photograph is only a record of attention. <span class="pause">I am</span> trying to learn how to pay it.
+    </blockquote>
+    <div class="attrib fade" style="--delay: 160ms">— notebook, jan&nbsp;2026</div>
+  </section>
+
+  <!-- CHAPTER II -->
+  <section class="chapter">
+    <div class="num fade"><em>II.</em>&nbsp;&nbsp;the long afternoon</div>
+    <h2 class="fade" style="--delay: 80ms">
+      One frame held longer than the others. <em>An anchor for the rest of the page.</em>
+    </h2>
+  </section>
+
+  <section class="plate">
+    <div class="cluster cluster-2">
+      <a class="photo anchor fade" data-photo="p02">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>singapore, january 2026</div>
+          <div class="title">Late afternoon, MRT</div>
+        </div>
+      </a>
+      <a class="photo companion fade" style="--delay: 180ms" data-photo="p06">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>hanoi, may 2025</div>
+          <div class="title">Her hands</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAPTER III -->
+  <section class="chapter">
+    <div class="num fade"><em>III.</em>&nbsp;&nbsp;rooms with no one in them</div>
+    <h2 class="fade" style="--delay: 80ms">
+      Interiors. <em>What a place looks like when it isn't trying.</em>
+    </h2>
+  </section>
+
+  <section class="plate">
+    <div class="cluster cluster-3">
+      <a class="photo p-a fade" data-photo="p08">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>seoul, march 2025</div>
+          <div class="title">Window, 6:14am</div>
+        </div>
+      </a>
+      <a class="photo p-b fade" style="--delay: 140ms" data-photo="p07">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>taipei, 2024</div>
+          <div class="title">Untitled</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- DIVIDER -->
+  <section class="divider">
+    <div class="inner">
+      <div class="copy fade">
+        <span class="label">interlude · plate ix</span>
+        I have been keeping a small habit of photographing things just before they leave the room.
+      </div>
+      <a class="photo fade" style="--delay: 120ms" data-photo="p15">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>kyoto, november 2025</div>
+          <div class="title">Untitled</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAPTER IV -->
+  <section class="chapter">
+    <div class="num fade"><em>IV.</em>&nbsp;&nbsp;a brief inventory</div>
+    <h2 class="fade" style="--delay: 80ms">
+      Three notes from the same week. <em>Read them in any order.</em>
+    </h2>
+  </section>
+
+  <section class="plate">
+    <div class="cluster cluster-4">
+      <a class="photo p-a fade" data-photo="p10">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>paris, february 2025</div>
+          <div class="title">A small room</div>
+        </div>
+      </a>
+      <a class="photo p-b fade" style="--delay: 120ms" data-photo="p09">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>naoshima, october 2025</div>
+          <div class="title">Untitled</div>
+        </div>
+      </a>
+      <a class="photo p-c fade" style="--delay: 220ms" data-photo="p11">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>singapore, 2026</div>
+          <div class="title">Untitled</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE 2 -->
+  <section class="pull">
+    <div class="tag fade">marginalia</div>
+    <blockquote class="fade" style="--delay: 80ms">
+      Everything I love is small <span class="pause">—</span> a corner of a room, the side of a face, the hour before the sun moves.
+    </blockquote>
+    <div class="attrib fade" style="--delay: 160ms">— notebook, nov&nbsp;2025</div>
+  </section>
+
+  <!-- CHAPTER V -->
+  <section class="chapter">
+    <div class="num fade"><em>V.</em>&nbsp;&nbsp;a single page</div>
+    <h2 class="fade" style="--delay: 80ms">
+      One photograph, deliberately alone.
+    </h2>
+  </section>
+
+  <section class="plate">
+    <div class="cluster cluster-5">
+      <a class="photo p-a fade" data-photo="p17">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>singapore, december 2025</div>
+          <div class="title">Sister, sleeping</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CHAPTER VI -->
+  <section class="chapter">
+    <div class="num fade"><em>VI.</em>&nbsp;&nbsp;late entries</div>
+    <h2 class="fade" style="--delay: 80ms">
+      Photographs from the same trip, separated by a few quiet days.
+    </h2>
+  </section>
+
+  <section class="plate">
+    <div class="cluster cluster-6">
+      <a class="photo p-a fade" data-photo="p14">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>lisbon, august 2025</div>
+          <div class="title">Lemon, kitchen table</div>
+        </div>
+      </a>
+      <a class="photo p-b fade" style="--delay: 140ms" data-photo="p13">
+        <div class="frame"></div>
+        <div class="meta">
+          <div>reykjavík, july 2024</div>
+          <div class="title">Untitled</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- INDEX -->
+  <section class="index-list">
+    <h3 class="fade">index of plates</h3>
+    <ol class="fade" style="--delay: 100ms" id="indexList"></ol>
+  </section>
+
+  <footer class="foot">
+    <div>charlotte gallery&nbsp;·&nbsp;© <em>an archive in progress</em></div>
+    <div>set in cormorant garamond &amp; jetbrains mono</div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="top">
+      <div id="lbIndex">plate&nbsp;01&nbsp;/&nbsp;18</div>
+      <button class="close" id="lbClose" aria-label="Close">close&nbsp;·&nbsp;esc</button>
+    </div>
+    <div class="stage">
+      <button class="nav prev" id="lbPrev" aria-label="Previous">←</button>
+      <div class="canvas" id="lbCanvas"></div>
+      <button class="nav next" id="lbNext" aria-label="Next">→</button>
+    </div>
+    <div class="caption">
+      <div id="lbLoc">singapore, 2026</div>
+      <div class="title" id="lbTitle">Untitled</div>
+      <div id="lbCount">plate 01</div>
+    </div>
+  </div>
+
+<script>
+  // ───────────────────────────────────────────────
+  //  PHOTO DATA  (mirrors src/data/photos.ts)
+  // ───────────────────────────────────────────────
+  const PHOTOS = [
+    { id: "p01", title: "Untitled",            location: "Singapore",  date: "2026",           orientation: "portrait"  },
+    { id: "p02", title: "Late afternoon, MRT", location: "Singapore",  date: "January 2026",   orientation: "landscape" },
+    { id: "p03", title: "Untitled",            location: "Kyoto",      date: "November 2025",  orientation: "portrait"  },
+    { id: "p04", title: "Curtain",             location: "Lisbon",     date: "August 2025",    orientation: "square"    },
+    { id: "p05", title: "Untitled",            location: "Kyoto",      date: "November 2025",  orientation: "landscape" },
+    { id: "p06", title: "Her hands",           location: "Hanoi",      date: "May 2025",       orientation: "portrait"  },
+    { id: "p07", title: "Untitled",            location: "Taipei",     date: "2024",           orientation: "square"    },
+    { id: "p08", title: "Window, 6:14am",      location: "Seoul",      date: "March 2025",     orientation: "portrait"  },
+    { id: "p09", title: "Untitled",            location: "Naoshima",   date: "October 2025",   orientation: "landscape" },
+    { id: "p10", title: "A small room",        location: "Paris",      date: "February 2025",  orientation: "portrait"  },
+    { id: "p11", title: "Untitled",            location: "Singapore",  date: "2026",           orientation: "square"    },
+    { id: "p12", title: "Rain, Marina South",  location: "Singapore",  date: "April 2026",     orientation: "landscape" },
+    { id: "p13", title: "Untitled",            location: "Reykjavík",  date: "July 2024",      orientation: "portrait"  },
+    { id: "p14", title: "Lemon, kitchen table",location: "Lisbon",     date: "August 2025",    orientation: "square"    },
+    { id: "p15", title: "Untitled",            location: "Kyoto",      date: "November 2025",  orientation: "portrait"  },
+    { id: "p16", title: "Untitled",            location: "Taipei",     date: "2024",           orientation: "landscape" },
+    { id: "p17", title: "Sister, sleeping",    location: "Singapore",  date: "December 2025",  orientation: "portrait"  },
+    { id: "p18", title: "Untitled",            location: "Hanoi",      date: "May 2025",       orientation: "square"    },
+  ];
+  const byId = Object.fromEntries(PHOTOS.map(p => [p.id, p]));
+
+  // ───────────────────────────────────────────────
+  //  PLACEHOLDER PAINTER
+  //  (subtly-striped ivory-on-wine placeholders
+  //   carrying location + date — feel intentional,
+  //   not "missing image" broken)
+  // ───────────────────────────────────────────────
+  const palettes = [
+    ["#4a161e", "#5a1d27"],
+    ["#3f1018", "#56202a"],
+    ["#34101a", "#4a2030"],
+    ["#3a0d14", "#522030"],
+    ["#421118", "#5e2434"],
+  ];
+  function pickPalette(id) {
+    const n = id.charCodeAt(1) + (id.charCodeAt(2) || 0);
+    return palettes[n % palettes.length];
+  }
+  function makePlaceholder(photo, opts={}) {
+    const [a, b] = pickPalette(photo.id);
+    const w = 600, h = 800;
+    const small = (opts.small ? true : false);
+    return `
+      <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g${photo.id}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="${a}"/>
+            <stop offset="1" stop-color="${b}"/>
+          </linearGradient>
+          <pattern id="s${photo.id}" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(28)">
+            <rect width="6" height="6" fill="url(#g${photo.id})"/>
+            <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(236,226,204,0.05)" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="${w}" height="${h}" fill="url(#s${photo.id})"/>
+        <rect x="10" y="10" width="${w-20}" height="${h-20}" fill="none" stroke="rgba(236,226,204,0.10)" stroke-width="1"/>
+        <g font-family="JetBrains Mono, monospace" fill="rgba(236,226,204,0.55)" letter-spacing="3" font-size="${small ? 18 : 22}">
+          <text x="${w/2}" y="${h/2 - 14}" text-anchor="middle" font-size="${small ? 13 : 15}" letter-spacing="6">PLATE&nbsp;·&nbsp;${photo.id.slice(1)}</text>
+          <text x="${w/2}" y="${h/2 + 18}" text-anchor="middle" font-style="italic" font-family="Cormorant Garamond, serif" font-size="${small ? 22 : 28}" letter-spacing="0" fill="rgba(236,226,204,0.75)">${photo.location.toLowerCase()}, ${photo.date.toLowerCase()}</text>
+          <text x="${w/2}" y="${h/2 + 44}" text-anchor="middle" font-size="${small ? 9 : 11}" letter-spacing="4">photo&nbsp;forthcoming</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  // Paint each photo .frame with its placeholder
+  document.querySelectorAll('.photo[data-photo]').forEach(el => {
+    const id = el.getAttribute('data-photo');
+    const p = byId[id];
+    if (!p) return;
+    el.querySelector('.frame').innerHTML = makePlaceholder(p);
+  });
+
+  // ───────────────────────────────────────────────
+  //  FADE-IN ON SCROLL
+  // ───────────────────────────────────────────────
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  // ───────────────────────────────────────────────
+  //  INDEX OF PLATES
+  // ───────────────────────────────────────────────
+  const indexEl = document.getElementById('indexList');
+  // Build index in the same visual order they appear in the page
+  const visualOrder = Array.from(document.querySelectorAll('.photo[data-photo]'))
+                           .map(el => el.getAttribute('data-photo'));
+  // Dedupe while preserving order, then fall back to remaining
+  const seen = new Set();
+  const ordered = [];
+  visualOrder.forEach(id => { if (!seen.has(id)) { seen.add(id); ordered.push(id); } });
+  PHOTOS.forEach(p => { if (!seen.has(p.id)) ordered.push(p.id); });
+  ordered.forEach((id, i) => {
+    const p = byId[id];
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <span class="n">${String(i+1).padStart(2,'0')}</span>
+      <span>${p.title === 'Untitled' ? '<em>Untitled</em>'.replace('em','span') : p.title}</span>
+      <span class="loc">${p.location.toLowerCase()}, ${p.date.toLowerCase()}</span>
+    `;
+    indexEl.appendChild(li);
+  });
+
+  // ───────────────────────────────────────────────
+  //  LIGHTBOX
+  // ───────────────────────────────────────────────
+  const lb = document.getElementById('lightbox');
+  const lbCanvas = document.getElementById('lbCanvas');
+  const lbIndex = document.getElementById('lbIndex');
+  const lbLoc = document.getElementById('lbLoc');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbCount = document.getElementById('lbCount');
+  let currentIdx = 0;
+  const sequence = ordered; // navigate in page order
+
+  function openLightbox(id) {
+    currentIdx = sequence.indexOf(id);
+    if (currentIdx < 0) currentIdx = 0;
+    paintLightbox();
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function paintLightbox() {
+    const p = byId[sequence[currentIdx]];
+    if (!p) return;
+    // adjust aspect on canvas
+    const ratios = { portrait: "3 / 4", landscape: "4 / 3", square: "1 / 1" };
+    lbCanvas.style.aspectRatio = ratios[p.orientation] || "3 / 4";
+    lbCanvas.innerHTML = makePlaceholder(p);
+    lbIndex.textContent = `plate ${String(currentIdx+1).padStart(2,'0')} / ${String(sequence.length).padStart(2,'0')}`;
+    lbLoc.textContent = `${p.location.toLowerCase()}, ${p.date.toLowerCase()}`;
+    lbTitle.textContent = p.title;
+    lbCount.textContent = `${p.orientation}`;
+  }
+  function step(dir) {
+    currentIdx = (currentIdx + dir + sequence.length) % sequence.length;
+    paintLightbox();
+  }
+  document.querySelectorAll('.photo[data-photo]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openLightbox(el.getAttribute('data-photo'));
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', () => step(-1));
+  document.getElementById('lbNext').addEventListener('click', () => step(+1));
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft')  step(-1);
+    if (e.key === 'ArrowRight') step(+1);
+  });
+</script>
+</body>
+</html>

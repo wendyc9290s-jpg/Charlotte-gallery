@@ -2,21 +2,116 @@
 @tailwind components;
 @tailwind utilities;
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html, body, #root {
-  min-height: 100vh;
-  background: #f9f7f4;
+:root {
+  --wine:        #3a0d14;
+  --wine-deep:   #2a080d;
+  --wine-soft:   #4a161e;
+  --ivory:       #ece2cc;
+  --ivory-mute:  #c9bfa9;
+  --ivory-dim:   rgba(236, 226, 204, 0.55);
+  --ivory-ghost: rgba(236, 226, 204, 0.18);
+  --hairline:    rgba(236, 226, 204, 0.22);
+  --serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --plate-pad: 56px;
 }
 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { min-height: 100vh; }
+
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  color: #1c1c1a;
+  background: var(--wine);
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-::selection { background: rgba(28, 28, 26, 0.08); }
+/* Paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.93  0 0 0 0 0.89  0 0 0 0 0.80  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+::selection { background: rgba(236, 226, 204, 0.15); }
 ::-webkit-scrollbar { width: 3px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(28, 28, 26, 0.12); border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: rgba(236, 226, 204, 0.14); border-radius: 2px; }
+
+a { color: inherit; text-decoration: none; }
+
+/* ── Photo frame hover ────────────────────── */
+.photo-frame {
+  border: 1px solid var(--ivory-ghost);
+  background: var(--wine-deep);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: border-color 240ms ease;
+}
+.photo-frame:hover { border-color: rgba(236, 226, 204, 0.45); }
+
+/* ── Cluster grid base ────────────────────── */
+.cluster {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 56px 40px;
+}
+
+/* Cluster 1 — two portraits + isolated square */
+.c1-a { grid-column: 2 / span 3; }
+.c1-b { grid-column: 6 / span 4; margin-top: 120px; }
+.c1-c { grid-column: 11 / span 2; margin-top: 220px; }
+
+/* Cluster 2 — wide anchor + overlapping companion */
+.c2-anchor    { grid-column: 2 / span 10; }
+.c2-companion { grid-column: 9 / span 3; margin-top: -120px; position: relative; z-index: 3; }
+
+/* Cluster 3 — asymmetric pair */
+.c3-a { grid-column: 1 / span 5; }
+.c3-b { grid-column: 7 / span 4; margin-top: 180px; }
+
+/* Cluster 4 — three at varied heights */
+.c4-a { grid-column: 2 / span 3; }
+.c4-b { grid-column: 6 / span 4; margin-top: 80px; }
+.c4-c { grid-column: 11 / span 2; margin-top: 40px; }
+
+/* Cluster 5 — single isolated portrait */
+.c5-a { grid-column: 5 / span 4; }
+
+/* Cluster 6 — two side by side, offset */
+.c6-a { grid-column: 2 / span 4; }
+.c6-b { grid-column: 7 / span 5; margin-top: 60px; }
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 900px) {
+  :root { --plate-pad: 24px; }
+
+  .cluster { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .c1-a, .c1-b, .c1-c,
+  .c2-anchor, .c2-companion,
+  .c3-a, .c3-b,
+  .c4-a, .c4-b, .c4-c,
+  .c5-a,
+  .c6-a, .c6-b {
+    grid-column: auto;
+    margin-top: 0 !important;
+    position: static;
+    z-index: auto;
+  }
+
+  .c2-anchor { grid-column: 1 / -1; }
+  .c5-a      { grid-column: 1 / -1; }
+}
+
+@media (max-width: 540px) {
+  .cluster { grid-template-columns: 1fr; }
+}
